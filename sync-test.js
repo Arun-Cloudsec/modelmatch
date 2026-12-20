@@ -1,4 +1,4 @@
-// Integration checks for the 2026-08-27 update:
+// Integration checks (originally for the 2026-08-27 update; dates refreshed 2026-12-21):
 //   provenance bar · modality summary dashboard · per-country sovereignty
 const fs = require('fs');
 const { JSDOM } = require('jsdom');
@@ -31,8 +31,9 @@ setTimeout(() => {
   ok('names the cloud region sources', /Bedrock|Vertex|Foundry/i.test(pv.textContent));
   ok('names the sovereign source', /Core42|Compass/i.test(pv.textContent));
   ok('shows a catalog sync date', /Catalog last synced/.test(pv.textContent), pv.textContent.match(/Catalog last synced[^P]*/)[0].trim());
-  ok('shows a separate price-verified date', /Prices verified/.test(pv.textContent));
-  ok('sync date is today (27 Aug 2026)', /27 Aug 2026/.test(pv.textContent));
+  ok('shows a separate price-verified date', /prices verified/i.test(pv.textContent));
+  ok('sync date is 21 Dec 2026', /21 Dec 2026/.test(pv.textContent));
+  ok('age never negative for users ahead of UTC', !/-\d+ days/.test(pv.textContent));
   ok('sources modal reachable from the bar', /openSourcesModal/.test(pv.innerHTML));
   ok('DATA_LAST_UPDATED refreshed off May 2026', DATA_LAST_UPDATED === 'August 27, 2026', DATA_LAST_UPDATED);
 
