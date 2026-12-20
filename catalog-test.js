@@ -7,9 +7,9 @@ setTimeout(()=>{
  try{
   w.eval('window.__M=()=>M;');
   const M=w.__M();
-  ck('catalog loads',Array.isArray(M)&&M.length===163,'entries='+M.length);
+  ck('catalog loads',Array.isArray(M)&&M.length===175,'entries='+M.length);
   const byId=i=>M.find(m=>m.id===i);
-  ['claude-fable-52','claude-opus-55','claude-sonnet-55','claude-haiku-55','gpt-63-astra','gpt-62-sol','gpt-61-terra','gpt-6-luna','gemini-4-carbon','gemini-4-neon','gemini-4-hydrogen','grok-47','amazon-ergo','deepseek-v41-flash','qwen4-max','falcon-h1-arabic']
+  ['claude-fable-52','claude-opus-55','claude-sonnet-55','claude-haiku-55','gpt-63-astra','gpt-62-sol','gpt-61-terra','gpt-6-luna','gemini-4-carbon','gemini-4-neon','gemini-4-hydrogen','grok-47','amazon-ergo','deepseek-v41-flash','qwen4-max','falcon-h1-arabic','jais-2-70b','sarvam-105b','allam-34b','fanar-2-27b','sea-lion-v48','k-exaone-2','apertus-70b']
     .forEach(i=>ck('present: '+i,!!byId(i)));
   ['claude37','claude35sonnet','claude3opus','gpt35turbo','grok3','bloom176b','claude-fable-5','claude-mythos-5','o3','o4-mini','gpt41-nano','gemini25','gemini20-flash','deepseek-v3','deepseek-r1']
     .forEach(i=>ck('removed: '+i,!byId(i)));
@@ -27,9 +27,9 @@ setTimeout(()=>{
   ck('GPT-6 Luna priced $0.10/$0.50',byId('gpt-6-luna').pIn===0.1&&byId('gpt-6-luna').pOut===0.5);
   // hero counters derived
   const t=w.document.getElementById('hs-total');
-  ck('hero total counter updated',t&&t.textContent==='163','shows '+(t&&t.textContent));
+  ck('hero total counter updated',t&&t.textContent==='175','shows '+(t&&t.textContent));
   const sb=w.document.getElementById('sbMeta');
-  ck('sidebar meta shows updated count',sb&&/16\d/.test(sb.textContent),sb&&sb.textContent);
+  ck('sidebar meta shows updated count',sb&&/17\d/.test(sb.textContent),sb&&sb.textContent);
   // no stale May 2026 copy left in visible text
   const body=w.document.body.textContent;
   // The only remaining "May 2026" is the ranked-8 infographic, which is a dated
@@ -40,6 +40,7 @@ setTimeout(()=>{
   ck('upcoming list no longer calls Claude 5 "expected"',!/Claude 5[\s\S]{0,40}Expected H2 2026/.test(body));
   ck('upcoming list shows GPT-6.3 Astra shipped',/GPT-6\.3 Astra/.test(body));
   ck('deprecation warnings surfaced',/14 Jan 2027/.test(body));
+  ck('regional models list their languages',M.filter(m=>m.regional).every(m=>Array.isArray(m.langs)&&m.langs.length>=2));
   ck('new pages exist',['whatsnew','cyber','outlook'].every(p=>w.document.getElementById('page-'+p)));
   w.eval("goPage('whatsnew')");
   ck('what\'s new grid lists every addition',w.document.querySelectorAll('#wnGrid .wn-card').length===M.filter(m=>m.added).length);
