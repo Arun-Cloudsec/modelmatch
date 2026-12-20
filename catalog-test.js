@@ -41,7 +41,9 @@ setTimeout(()=>{
   ck('upcoming list shows GPT-6.3 Astra shipped',/GPT-6\.3 Astra/.test(body));
   ck('deprecation warnings surfaced',/14 Jan 2027/.test(body));
   ck('regional models list their languages',M.filter(m=>m.regional).every(m=>Array.isArray(m.langs)&&m.langs.length>=2));
-  ck('new pages exist',['whatsnew','cyber','outlook'].every(p=>w.document.getElementById('page-'+p)));
+  ck('Claude no longer claimed in-region in the UAE',['claude-opus-5','claude-sonnet-5','claude-haiku-45'].every(i=>byId(i).sovereignty.uae==='partial'&&/global cross-Region/.test(byId(i).sovereignty.note)));
+  ck('Qwen hosted API not claimed in Dubai',!/DashScope UAE|Alibaba Cloud UAE \(Dubai\)'/.test(JSON.stringify(byId('qwen25-72b').sovereignty.regions)));
+  ck('new pages exist',['whatsnew','cyber','outlook','regions'].every(p=>w.document.getElementById('page-'+p)));
   w.eval("goPage('whatsnew')");
   ck('what\'s new grid lists every addition',w.document.querySelectorAll('#wnGrid .wn-card').length===M.filter(m=>m.added).length);
  }catch(e){ck('suite ran',false,e.stack.split('\n').slice(0,3).join(' | '));}
