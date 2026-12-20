@@ -143,6 +143,25 @@ html,body{min-height:100vh;background:var(--void);color:var(--text);font-family:
 .rg-pill.no{background:rgba(255,255,255,.06);color:var(--text3)}
 .rg-table td{line-height:1.55}
 .wn code,.wn-table code{font-family:'Geist Mono',monospace;font-size:11.5px;background:var(--elevated);padding:1px 5px;border-radius:4px}
+.welcome-card{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:16px 18px;border-radius:var(--r-lg);border:1px solid var(--rim3);background:linear-gradient(120deg,var(--surface),var(--deep))}
+.welcome-card[hidden]{display:none}
+.wc-body{flex:1;min-width:280px}
+.wc-k{font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.wc-t{font-size:15.5px;font-weight:700;color:var(--text);margin:3px 0}
+.wc-s{font-size:13px;color:var(--text2);line-height:1.55}
+.wc-actions{display:flex;gap:8px}
+.wc-btn{background:var(--gold);color:var(--void);border:0;border-radius:8px;padding:9px 14px;font-weight:700;font-family:inherit;cursor:pointer}
+.wc-x{background:transparent;color:var(--text2);border:1px solid var(--rim2);border-radius:8px;padding:9px 12px;font-family:inherit;cursor:pointer}
+.ab-scope{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.ab-scope>div{background:var(--surface);border:1px solid var(--rim2);border-radius:var(--r);padding:14px 16px}
+.ab-scope b{display:block;font-size:22px;color:var(--gold2)}
+.ab-scope span{font-size:12.5px;color:var(--text2)}
+.ab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ab-card{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--rim2);border-radius:var(--r);padding:14px 16px;transition:border-color .15s,transform .15s}
+.ab-card:hover{border-color:var(--gold-rim);transform:translateY(-2px)}
+.ab-card b{display:block;color:var(--text);font-size:14.5px;margin:6px 0 3px}
+.ab-card span{font-size:12.8px;color:var(--text2);line-height:1.5}
+.ab-card .ab-ic{font-size:20px}
 /* ══ PAGE ROUTER ══ */
 .page-screen{display:none}
 .page-screen.active{display:flex}
@@ -1100,9 +1119,10 @@ body.has-ticker #loginPage { padding-top: 32px; }
         <div class="brand-name">ModelMatch<span class="brand-ai">AI</span></div>
       </div>
       <div class="login-hero" style="position:relative;z-index:2">
-        <div class="hero-eyebrow">Enterprise Intelligence Platform</div>
+        <div class="hero-eyebrow">Vendor-neutral AI model guide · updated 21 Dec 2026</div>
         <h1 class="hero-title">Find the <em>exact</em><br>model you need.</h1>
-        <p class="hero-body">170+ LLMs, TTS, STT, and embedding models from OpenAI, Anthropic, Google, Meta, Qwen, Cohere, DeepSeek, Core42 Compass, and 40+ providers — with live cost estimation and AI-powered recommendations.</p>
+        <p class="hero-body">ModelMatch helps architects, security and procurement teams choose an AI model and decide where it can run. Compare 175 models from 50 providers on capability, price and languages, and see country by country whether your data stays in-country.</p>
+        <p class="hero-body" style="margin-top:10px;font-size:13.5px;color:var(--gold2)">No sign-up needed — choose <b>Guest Access</b> to explore.</p>
         <div class="hero-stats">
           <div class="stat"><div class="stat-n" id="sc1">0</div><div class="stat-l">Models</div></div>
           <div class="stat-div"></div>
@@ -1112,10 +1132,10 @@ body.has-ticker #loginPage { padding-top: 32px; }
         </div>
       </div>
       <div class="login-features" style="position:relative;z-index:2;margin-top:auto">
-        <div class="feat"><span class="feat-icon">🔍</span><span>Smart explorer with task, language & provider filters</span></div>
-        <div class="feat"><span class="feat-icon">💰</span><span>Monthly cost estimator — compare any models side-by-side</span></div>
-        <div class="feat"><span class="feat-icon">🤖</span><span>AI advisor powered by Claude for personalized recommendations</span></div>
-        <div class="feat"><span class="feat-icon">📋</span><span>Complete sortable catalog with real-time pricing data</span></div>
+        <div class="feat"><span class="feat-icon">🔍</span><span><b>Find a model</b> by task, language, provider and deployment type</span></div>
+        <div class="feat"><span class="feat-icon">🛡️</span><span><b>Check sovereignty</b> for 28 countries and which cloud regions really host each model</span></div>
+        <div class="feat"><span class="feat-icon">💰</span><span><b>Estimate cost</b> and compare shortlisted models side by side</span></div>
+        <div class="feat"><span class="feat-icon">✨</span><span><b>Stay current</b> on new releases, retirements, regional models and gated cyber models</span></div>
       </div>
     </div>
 
@@ -1184,7 +1204,7 @@ body.has-ticker #loginPage { padding-top: 32px; }
         </div>
       </div>
       <div class="auth-footer">
-        <span>© 2025 ModelMatch AI</span>
+        <span>© 2026 ModelMatch AI</span>
         <span class="auth-footer-dot">·</span><a href="#">Privacy</a>
         <span class="auth-footer-dot">·</span><a href="#">Terms</a>
         <span class="auth-footer-dot">·</span><a href="#">Support</a>
@@ -1238,6 +1258,7 @@ body.has-ticker #loginPage { padding-top: 32px; }
     <!-- Sidebar -->
     <div class="sidebar">
       <div class="sidebar-section">Explore</div>
+      <div class="nav-item" onclick="goPage('about')"><span class="nav-icon">ℹ️</span>About this portal</div>
       <div class="nav-item active" onclick="goPage('explorer')"><span class="nav-icon">🔍</span>Model Explorer<span class="nav-badge" id="nb-exp">170+</span></div>
       <div class="nav-item" onclick="goPage('catalog')"><span class="nav-icon">📋</span>Full Catalog</div>
 
@@ -1293,6 +1314,17 @@ body.has-ticker #loginPage { padding-top: 32px; }
         <div class="page-header">
           <div class="page-title">Model Explorer</div>
           <div class="page-sub">Discover the right AI model for your use case, language, and budget</div>
+        </div>
+        <div class="welcome-card" id="welcomeCard" hidden>
+          <div class="wc-body">
+            <div class="wc-k">New here?</div>
+            <div class="wc-t">ModelMatch is a vendor-neutral guide to choosing an AI model and deciding where it can run.</div>
+            <div class="wc-s">Pick a use case below to filter models, open any model for price, languages and hosting, or use <b>Sovereignty</b> to check what can stay in your country.</div>
+          </div>
+          <div class="wc-actions">
+            <button class="wc-btn" onclick="goPage('about')">What this portal covers →</button>
+            <button class="wc-x" onclick="dismissWelcome()" aria-label="Dismiss">Got it</button>
+          </div>
         </div>
         <div class="dec-banner" onclick="goPage('whatsnew')" role="link" tabindex="0" onkeydown="if(event.key==='Enter')goPage('whatsnew')">
           <span class="db-tag">Updated 21 Dec 2026</span>
@@ -1593,6 +1625,55 @@ body.has-ticker #loginPage { padding-top: 32px; }
           </div>
 
           <p class="wn-note">Sources: AWS Bedrock regional availability and AWS ML blog (Middle East, Seoul/Singapore); Microsoft Learn — Foundry region availability and deployment types; Google Cloud Vertex AI locations; Oracle OCI Generative AI regions and release notes; Alibaba Cloud Model Studio regions. Vendor tables change weekly — re-check before procurement.</p>
+        </div>
+      </div>
+
+      <!-- ══ ABOUT ══ -->
+      <div id="page-about" class="inner-page">
+        <div class="wn">
+          <div class="wn-eyebrow">About this portal</div>
+          <h1 class="wn-h1">ModelMatch helps you choose the right AI model, and run it in the right place.</h1>
+          <p class="wn-lede">ModelMatch is a vendor-neutral guide to the AI models businesses and governments can use today. For each model it answers the questions that come up before anyone signs a contract: what it does well, what it costs, which languages it handles, where it can be hosted, and whether your data stays in your country.</p>
+
+          <h2 class="wn-h2">The objective</h2>
+          <div class="wn-insights">
+            <div class="wn-ins"><b>Make model choice evidence-based.</b> Compare models on capability, price and deployment options side by side, instead of relying on vendor marketing.</div>
+            <div class="wn-ins"><b>Put sovereignty first.</b> Show, country by country, which models can run in-country, which are routed abroad, and which you must self-host to keep data local.</div>
+            <div class="wn-ins"><b>Keep it current and honest.</b> Track new releases, price changes and retirements, and say plainly when something is unverified.</div>
+          </div>
+
+          <h2 class="wn-h2">What it covers</h2>
+          <div class="ab-scope">
+            <div><b>175 models</b><span>from 50 providers — frontier APIs, open-weight models and national models</span></div>
+            <div><b>7 task types</b><span>chat and reasoning, code, vision, speech-to-text, text-to-speech, embeddings, translation</span></div>
+            <div><b>28 countries</b><span>with per-country sovereignty rules, including the GCC, Asia-Pacific and Europe</span></div>
+            <div><b>6 clouds</b><span>AWS, Azure, Google Cloud, Oracle, Alibaba and Core42 Compass, plus self-hosting</span></div>
+          </div>
+
+          <h2 class="wn-h2">What you can find here</h2>
+          <div class="ab-grid">
+            <a class="ab-card" href="javascript:void(0)" onclick="goPage('explorer')"><span class="ab-ic">🔍</span><b>Model Explorer</b><span>Filter by task, language, provider, deployment type and country. Open any model for price, context size, languages, strengths and limits.</span></a>
+            <a class="ab-card" href="javascript:void(0)" onclick="goPage('whatsnew')"><span class="ab-ic">✨</span><b>What's New</b><span>The latest releases, price changes and shutdown dates, plus regional models and the languages they support.</span></a>
+            <a class="ab-card" href="javascript:void(0)" onclick="goPage('sovereignty')"><span class="ab-ic">🛡️</span><b>Sovereignty</b><span>Pick a country to see which models are in-country, in-region, self-host only or leave the country.</span></a>
+            <a class="ab-card" href="javascript:void(0)" onclick="goPage('regions')"><span class="ab-ic">☁️</span><b>Cloud Regions</b><span>Which models really run in local cloud regions, and which are only routed through them.</span></a>
+            <a class="ab-card" href="javascript:void(0)" onclick="goPage('estimator')"><span class="ab-ic">💰</span><b>Cost Estimator</b><span>Estimate monthly spend for your volume and compare models side by side.</span></a>
+            <a class="ab-card" href="javascript:void(0)" onclick="goPage('compare')"><span class="ab-ic">⚖️</span><b>Compare Models</b><span>Put shortlisted models next to each other on price, context, quality and hosting.</span></a>
+            <a class="ab-card" href="javascript:void(0)" onclick="goPage('cyber')"><span class="ab-ic">🛡️</span><b>AI Cyber Models</b><span>The restricted security models from each lab, how to get access and where your code goes.</span></a>
+            <a class="ab-card" href="javascript:void(0)" onclick="goPage('chat')"><span class="ab-ic">🤖</span><b>AI Advisor</b><span>Describe your use case and get a shortlist (needs your own API key).</span></a>
+            <a class="ab-card" href="javascript:void(0)" onclick="goPage('outlook')"><span class="ab-ic">🔭</span><b>Outlook 2027–28</b><span>Where model choice is heading, and what to prepare now.</span></a>
+          </div>
+
+          <h2 class="wn-h2">Who it is for</h2>
+          <div class="wn-insights">
+            <div class="wn-ins"><b>Architects and CTOs</b> shortlisting models for a platform or product.</div>
+            <div class="wn-ins"><b>Security, risk and compliance teams</b> checking data residency, sovereignty and regulator exposure.</div>
+            <div class="wn-ins"><b>Procurement and pre-sales</b> preparing cost estimates, BoMs and RFP answers.</div>
+            <div class="wn-ins"><b>Public-sector teams</b> in the GCC and Asia looking for in-country or national-language options.</div>
+          </div>
+
+          <h2 class="wn-h2">Where the data comes from</h2>
+          <p class="wn-lede" style="font-size:14px">Prices and model details are hand-checked against each vendor's own pricing and documentation pages; cloud regions come from AWS, Microsoft, Google, Oracle and Alibaba region tables. Each model shows a verification date, and anything from a single secondary source is marked <b>⚠ Partially verified</b>. Frontier prices were last checked on 21 December 2026.</p>
+          <p class="wn-note">ModelMatch is an independent reference, not an official vendor source and not legal advice. Always confirm prices, regions and terms with the provider before a commercial or compliance decision. Built and maintained by Arun Vivek Ponniah — <a href="https://arun-cloudsec.github.io/" target="_blank" rel="noopener" style="color:var(--gold2)">arun-cloudsec.github.io</a>.</p>
         </div>
       </div>
 
@@ -10998,6 +11079,7 @@ function loginSuccess(u){
     set('hs-oss',   M.filter(m=>m.type==='opensource'||m.type==='open-source'||m.type==='oss').length);
   })();
   initApp();
+  initWelcome();
 }
 
 function logout(){
@@ -11051,6 +11133,18 @@ function markRetiredCards(){
       const old=card.querySelector('.new-ribbon'); if(old) old.remove();
     }
   });
+}
+
+
+// First-visit welcome card (state kept per browser; storage can be unavailable)
+function initWelcome(){
+  const c=document.getElementById('welcomeCard'); if(!c) return;
+  let seen=false; try{ seen=localStorage.getItem('mm_welcome_seen')==='1'; }catch(e){}
+  c.hidden=seen;
+}
+function dismissWelcome(){
+  const c=document.getElementById('welcomeCard'); if(c) c.hidden=true;
+  try{ localStorage.setItem('mm_welcome_seen','1'); }catch(e){}
 }
 
 function goPage(p){
